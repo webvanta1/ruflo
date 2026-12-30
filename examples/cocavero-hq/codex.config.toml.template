@@ -1,0 +1,9 @@
+# Copy to the PRIVATE pilot workspace .codex/config.toml after package review.
+# Derived from v3/@claude-flow/codex/src/mcp-config.ts; pinned for pilot.
+# Project-level config requires Codex trust; do not trust the home directory.
+[mcp_servers.ruflo]
+command = "npx"
+args = ["-y", "ruflo@3.88.5", "mcp", "start"]
+enabled = true
+startup_timeout_sec = 120
+tool_timeout_sec = 120

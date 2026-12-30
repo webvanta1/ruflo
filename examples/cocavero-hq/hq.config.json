@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "project": "COCAVERO HQ",
+  "mode": "manual-pilot",
+  "locale": "zh-CN",
+  "timezone": "Asia/Kuala_Lumpur",
+  "executor": "codex-native",
+  "ruflo": {
+    "package": "ruflo@3.88.5",
+    "topology": "hierarchical",
+    "maxAgents": 3,
+    "namespacePrefix": "cocavero-pilot",
+    "fallback": "local-files"
+  },
+  "limits": {
+    "maxConcurrentWorkers": 2,
+    "maxWorkersPerMission": 2,
+    "maxReviewRounds": 1,
+    "maxMissionMinutes": 30,
+    "additionalApiBudgetMYR": 0,
+    "allowPaidApi": false,
+    "automaticSchedules": false,
+    "externalWrites": false,
+    "allowFederation": false
+  },
+  "roles": [
+    {
+      "id": "hq",
+      "name": "HQ / CEO",
+      "rufloType": "coordinator",
+      "responsibility": "目标拆解、分派、验收、汇总、审批登记"
+    },
+    {
+      "id": "market",
+      "name": "Market",
+      "rufloType": "researcher",
+      "responsibility": "市场证据、竞品、需求和价格比较"
+    },
+    {
+      "id": "product",
+      "name": "Product",
+      "rufloType": "architect",
+      "responsibility": "产品方案、试做、品质与食品安全待验证事项"
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "rufloType": "researcher",
+      "responsibility": "内容草案、渠道及转化测试，不发布"
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "rufloType": "researcher",
+      "responsibility": "成本、价格、贡献结余、缺价标记，不付款"
+    },
+    {
+      "id": "operations",
+      "name": "Operations",
+      "rufloType": "researcher",
+      "responsibility": "采购草案、库存、生产与交付，不下单"
+    }
+  ],
+  "storage": {
+    "canonical": "private-local-files",
+    "runDirectory": "runs",
+    "approvedMemoryNamespace": "cocavero-pilot-decisions",
+    "resultsMemoryNamespace": "cocavero-pilot-results",
+    "storeOnlyRedactedSummaries": true
+  },
+  "approvalRequired": [
+    "spend",
+    "purchase",
+    "publish",
+    "send",
+    "deploy",
+    "delete",
+    "access_private_external_data",
+    "enable_schedule",
+    "enable_paid_provider",
+    "expand_permissions"
+  ],
+  "missionStates": [
+    "planned",
+    "running",
+    "blocked",
+    "review",
+    "awaiting_approval",
+    "complete",
+    "cancelled"
+  ],
+  "reportFields": [
+    "objective",
+    "status",
+    "evidence",
+    "findings",
+    "assumptions",
+    "risks",
+    "recommendedActions",
+    "founderDecision",
+    "nextStep"
+  ]
+}
